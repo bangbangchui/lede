@@ -1,4 +1,5 @@
 name: Build HC5661 (USB+SD)
+# trigger marker: 2026-11-29
 
 on:
   workflow_dispatch:
