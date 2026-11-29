@@ -1,3 +1,6 @@
+# 来自lean 的分支备份，2026/11/29同步当前最新
+1.修改MT7621A HC5661 (USB+SD)默认开启USB
+
 # 欢迎来到 Lean 的 LEDE 源码仓库
 
 为国产龙芯 LOONGSON SoC loongarch64 / 飞腾 Phytium 腾锐 D2000 系列架构添加支持
