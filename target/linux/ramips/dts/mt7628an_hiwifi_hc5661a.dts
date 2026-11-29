@@ -67,13 +67,13 @@
 };
 
 &ehci {
-	status = "disabled";
+	status = "okay";
 };
 
 &ohci {
-	status = "disabled";
+	status = "okay";
 };
 
 &usbphy {
-	status = "disabled";
+	status = "okay";
 };

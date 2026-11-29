@@ -2734,7 +2734,11 @@ define Device/phicomm_k2p
   DEVICE_ALT0_VENDOR := Phicomm
   DEVICE_ALT0_MODEL := KE 2P
   SUPPORTED_DEVICES += k2p
-  DEVICE_PACKAGES := kmod-mt7615e kmod-mt7615-firmware -uboot-envtools
+  DEVICE_PACKAGES := kmod-mt7615e kmod-mt7615-firmware -uboot-envtools \
+	kmod-usb3 kmod-usb-ehci kmod-usb-ohci \
+	kmod-usb-storage kmod-usb-storage-extras \
+	kmod-usb-net kmod-usb-net-rndis kmod-usb-net-cdc-ether \
+	kmod-fs-ext4 kmod-fs-vfat block-mount
 endef
 TARGET_DEVICES += phicomm_k2p
 
@@ -3760,7 +3764,11 @@ define Device/youhua_wr1200js
   DEVICE_VENDOR := YouHua
   DEVICE_MODEL := WR1200JS
   DEVICE_PACKAGES := kmod-mt7603 kmod-mt76x2 kmod-usb3 \
-	kmod-usb-ledtrig-usbport -uboot-envtools
+	kmod-usb-ledtrig-usbport -uboot-envtools \
+	kmod-usb-ehci kmod-usb-ohci \
+	kmod-usb-storage kmod-usb-storage-extras \
+	kmod-usb-net kmod-usb-net-rndis kmod-usb-net-cdc-ether \
+	kmod-fs-ext4 kmod-fs-vfat block-mount
 endef
 TARGET_DEVICES += youhua_wr1200js
 

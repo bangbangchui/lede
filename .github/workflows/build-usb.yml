@@ -1,5 +1,4 @@
-name: Build HC5661 (USB+SD)
-# trigger marker: 2026-11-29
+name: Build USB-enabled ramips images
 
 on:
   workflow_dispatch:
@@ -8,15 +7,34 @@ on:
       - lede-lane
     paths:
       - 'target/linux/ramips/**'
-      - '.github/workflows/build-hc5661.yml'
+      - '.github/workflows/build-usb.yml'
 
 permissions:
   contents: read
 
 jobs:
   build:
-    name: ramips/mt7620 HiWiFi HC5661
+    name: ${{ matrix.name }}
     runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: HC5661
+            subtarget: mt7620
+            device: hiwifi_hc5661
+          - name: K1-PSG1208
+            subtarget: mt7620
+            device: phicomm_psg1208
+          - name: HC5661A
+            subtarget: mt76x8
+            device: hiwifi_hc5661a
+          - name: K2P
+            subtarget: mt7621
+            device: phicomm_k2p
+          - name: WR1200JS
+            subtarget: mt7621
+            device: youhua_wr1200js
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,12 +59,12 @@ jobs:
           ./scripts/feeds update -a
           ./scripts/feeds install -a
 
-      - name: Configure for HC5661
+      - name: Configure ${{ matrix.name }}
         run: |
           cat > .config <<'EOF'
           CONFIG_TARGET_ramips=y
-          CONFIG_TARGET_ramips_mt7620=y
-          CONFIG_TARGET_ramips_mt7620_DEVICE_hiwifi_hc5661=y
+          CONFIG_TARGET_ramips_${{ matrix.subtarget }}=y
+          CONFIG_TARGET_ramips_${{ matrix.subtarget }}_DEVICE_${{ matrix.device }}=y
           CONFIG_TARGET_MULTI_PROFILE=n
           CONFIG_PACKAGE_luci=y
           CONFIG_PACKAGE_luci-base=y
@@ -70,7 +88,7 @@ jobs:
           CONFIG_PACKAGE_v2ray-geosite=n
           EOF
           make defconfig
-          grep -E 'CONFIG_TARGET_ramips_mt7620_DEVICE|CONFIG_PACKAGE_kmod-usb|CONFIG_PACKAGE_kmod-sdhci' .config
+          grep -E "CONFIG_TARGET_ramips_.*DEVICE|CONFIG_PACKAGE_kmod-usb" .config | head -30
 
       - name: Download sources
         run: make download -j8 || make download -j1 V=s
@@ -80,8 +98,8 @@ jobs:
 
       - name: Verify image fits
         run: |
-          ls -lh bin/targets/ramips/mt7620/ || true
-          img=$(find bin/targets/ramips/mt7620 -name '*-sysupgrade.bin' | head -1)
+          ls -lh bin/targets/ramips/${{ matrix.subtarget }}/ || true
+          img=$(find bin/targets/ramips/${{ matrix.subtarget }} -name '*-sysupgrade.bin' | head -1)
           if [ -z "$img" ]; then
             echo "ERROR: no sysupgrade image produced"
             exit 1
@@ -91,7 +109,7 @@ jobs:
       - name: Collect artifacts
         run: |
           mkdir -p artifact
-          find bin/targets/ramips/mt7620 -maxdepth 1 -type f \
+          find bin/targets/ramips/${{ matrix.subtarget }} -maxdepth 1 -type f \
             \( -name '*.bin' -o -name '*.manifest' -o -name 'sha256sums' \) \
             -exec cp {} artifact/ \;
           ls -lh artifact
@@ -99,5 +117,5 @@ jobs:
       - name: Upload firmware
         uses: actions/upload-artifact@v4
         with:
-          name: hc5661-usb-sd
+          name: ${{ matrix.name }}-usb
           path: artifact/

@@ -1030,7 +1030,11 @@ define Device/phicomm_psg1208
   IMAGE_SIZE := 7872k
   DEVICE_VENDOR := Phicomm
   DEVICE_MODEL := PSG1208
-  DEVICE_PACKAGES := kmod-mt76x2
+  DEVICE_PACKAGES := kmod-mt76x2 \
+	kmod-usb-ehci kmod-usb-ohci kmod-usb2 \
+	kmod-usb-storage kmod-usb-storage-extras \
+	kmod-usb-net kmod-usb-net-rndis kmod-usb-net-cdc-ether \
+	kmod-fs-ext4 kmod-fs-vfat block-mount
   SUPPORTED_DEVICES += psg1208
 endef
 TARGET_DEVICES += phicomm_psg1208
