@@ -579,7 +579,12 @@ define Device/hiwifi_hc5661
   IMAGE_SIZE := 15808k
   DEVICE_VENDOR := HiWiFi
   DEVICE_MODEL := HC5661
-  DEVICE_PACKAGES := kmod-mmc-mtk
+  DEVICE_PACKAGES := kmod-mmc-mtk \
+	kmod-usb-ehci kmod-usb-ohci kmod-usb2 \
+	kmod-usb-net kmod-usb-net-rndis kmod-usb-net-cdc-ether \
+	kmod-usb-storage kmod-usb-storage-extras \
+	kmod-fs-ext4 kmod-fs-vfat \
+	block-mount
   SUPPORTED_DEVICES += hc5661
 endef
 TARGET_DEVICES += hiwifi_hc5661
