@@ -120,6 +120,14 @@
 	status = "okay";
 };
 
+&ehci {
+	status = "okay";
+};
+
+&ohci { 
+	status = "okay"; 
+}
+
 &wmac {
 	nvmem-cells = <&eeprom_factory_0>, <&macaddr_bdinfo_18a 0>;
 	nvmem-cell-names = "eeprom", "mac-address";
