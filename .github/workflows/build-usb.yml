@@ -86,6 +86,15 @@ jobs:
           CONFIG_PACKAGE_xray-core=n
           CONFIG_PACKAGE_v2ray-geoip=n
           CONFIG_PACKAGE_v2ray-geosite=n
+          CONFIG_PACKAGE_usbutils=y
+          CONFIG_PACKAGE_pciutils=y
+          CONFIG_PACKAGE_net-tools=y
+          CONFIG_PACKAGE_htop=y
+          CONFIG_PACKAGE_dosfstools=y
+          CONFIG_PACKAGE_e2fsprogs=y
+          CONFIG_PACKAGE_kmod-fs-exfat=y
+          CONFIG_PACKAGE_usb-modeswitch=y
+          CONFIG_PACKAGE_kmod-usb-serial-option=y
           EOF
           make defconfig
           grep -E "CONFIG_TARGET_ramips_.*DEVICE|CONFIG_PACKAGE_kmod-usb" .config | head -30
