@@ -48,11 +48,26 @@ jobs:
           CONFIG_TARGET_ramips_mt7620=y
           CONFIG_TARGET_ramips_mt7620_DEVICE_hiwifi_hc5661=y
           CONFIG_TARGET_MULTI_PROFILE=n
-          CONFIG_DEVEL=y
-          CONFIG_CCACHE=y
           CONFIG_PACKAGE_luci=y
+          CONFIG_PACKAGE_luci-base=y
+          CONFIG_PACKAGE_luci-app-firewall=y
           CONFIG_PACKAGE_luci-i18n-base-zh-cn=y
           CONFIG_PACKAGE_openssh-sftp-server=y
+          CONFIG_PACKAGE_luci-app-ssr-plus=n
+          CONFIG_PACKAGE_luci-app-vlmcsd=n
+          CONFIG_PACKAGE_luci-app-vsftpd=n
+          CONFIG_PACKAGE_luci-app-ddns=n
+          CONFIG_PACKAGE_luci-app-filetransfer=n
+          CONFIG_PACKAGE_luci-app-nlbwmon=n
+          CONFIG_PACKAGE_luci-app-upnp=n
+          CONFIG_PACKAGE_luci-app-wol=n
+          CONFIG_PACKAGE_luci-app-arpbind=n
+          CONFIG_PACKAGE_luci-app-autoreboot=n
+          CONFIG_PACKAGE_luci-app-oui=n
+          CONFIG_PACKAGE_luci-app-package-manager=n
+          CONFIG_PACKAGE_xray-core=n
+          CONFIG_PACKAGE_v2ray-geoip=n
+          CONFIG_PACKAGE_v2ray-geosite=n
           EOF
           make defconfig
           grep -E 'CONFIG_TARGET_ramips_mt7620_DEVICE|CONFIG_PACKAGE_kmod-usb|CONFIG_PACKAGE_kmod-sdhci' .config
@@ -62,6 +77,16 @@ jobs:
 
       - name: Build firmware
         run: make -j$(nproc) || make -j1 V=s
+
+      - name: Verify image fits
+        run: |
+          ls -lh bin/targets/ramips/mt7620/ || true
+          img=$(find bin/targets/ramips/mt7620 -name '*-sysupgrade.bin' | head -1)
+          if [ -z "$img" ]; then
+            echo "ERROR: no sysupgrade image produced"
+            exit 1
+          fi
+          echo "sysupgrade image: $img ($(stat -c%s "$img") bytes)"
 
       - name: Collect artifacts
         run: |
