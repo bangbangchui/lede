@@ -1,5 +1,5 @@
 name: Build N1 (amlogic mesongx)
-# trigger-marker-2
+# trigger-marker-4
 
 on:
   workflow_dispatch:
